@@ -296,3 +296,51 @@ nav .nl:hover,.dd.open .nl{color:#0f2a52}nav .nl:hover::after,.dd.open .nl::afte
 .rp{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:32px}
 .rp figure{margin:0;height:clamp(220px,26vw,340px);overflow:hidden}.rp img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.rp{grid-template-columns:1fr 1fr}.rp figure:first-child{grid-column:1/-1}.rp figure{height:220px}}
+
+/* ===== home hero: photo slideshow + quick estimate ===== */
+.hero.home{display:flex;align-items:center;min-height:clamp(600px,86vh,800px);background:#0b1e3d;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
+.hero.home>.wrap{width:100%}
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hbg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease}
+.hbg i.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero.home::before{z-index:1;background:linear-gradient(90deg,rgba(9,24,49,.95) 0%,rgba(9,24,49,.86) 42%,rgba(9,24,49,.55) 72%,rgba(9,24,49,.35) 100%)}
+.hero.home::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;z-index:1;background:linear-gradient(transparent,rgba(9,24,49,.55));pointer-events:none}
+.hero.home .wrap{position:relative;z-index:2;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);align-items:center;gap:clamp(32px,5vw,80px)}
+.hero.home h1{font-size:clamp(34px,4vw,56px)}
+.hero.home .lead{color:#dbe4f0;max-width:44ch}
+.hdots{display:flex;align-items:center;gap:8px;margin-top:26px}
+.hdots button{width:34px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.hdots button span{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.35);transition:background .3s}
+.hdots button.on span,.hdots button:hover span{background:#fff}
+.hcap{font-style:normal;font-size:13.5px;color:#b9c8dc;margin-left:8px}
+.qf{background:#fff;color:#141c2b;border-radius:10px;padding:clamp(22px,2.6vw,32px);box-shadow:0 40px 80px -30px rgba(0,0,0,.65)}
+.qb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:13.5px;color:#4a5568}
+.qb span{background:#e7f0fb;color:#0f2a52;font-weight:700;padding:5px 10px;border-radius:40px}
+.qf h2{font-size:clamp(22px,2vw,28px);color:#0f2a52;margin:0 0 6px}
+.qs{margin:0 0 18px;color:#5d6470;font-size:15px}
+.qform{display:grid;gap:12px}
+.qform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#1b2536}
+.qform input,.qform select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid #cfd5dd;border-radius:6px;background:#fff;color:#141c2b;min-height:48px}
+.qform input:focus,.qform select:focus{outline:none;border-color:#2f7fd0;box-shadow:0 0 0 3px rgba(47,127,208,.2)}
+.qform .btn{width:100%;margin-top:4px;min-height:52px}
+.fs{display:none;font-size:14.5px;padding:12px 14px;border-radius:6px;background:#e7f4ea;color:#14532d}
+.fs.err{background:#fbe6e2;color:#7a1d10}
+.qc{margin:16px 0 0;font-size:14.5px;color:#5d6470;text-align:center}
+.qc a{color:#0f2a52;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+@media(max-width:860px){
+ .hero.home{min-height:0;display:block}
+ .hero.home::before{background:linear-gradient(180deg,rgba(9,24,49,.78) 0%,rgba(9,24,49,.9) 45%,rgba(9,24,49,.97) 100%)}
+ .hero.home .wrap{grid-template-columns:1fr}
+ .hero.home .ctas .btn.wh{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hbg i.on{animation:none;transform:none}}
+#ok.err{background:#fbe6e2;color:#7a1d10}
+.qf form.qform{display:grid;grid-template-columns:1fr;gap:12px;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
+.qf form.qform label{grid-column:auto}
+@media(max-width:860px){
+ .hero.home::before{background:linear-gradient(180deg,rgba(9,24,49,.5) 0%,rgba(9,24,49,.72) 38%,rgba(9,24,49,.93) 70%,rgba(9,24,49,.98) 100%)}
+ .hero.home h1{font-size:clamp(30px,8.4vw,40px)}
+ .hero.home h1,.hero.home .lead{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+ .hcap{display:none}
+}

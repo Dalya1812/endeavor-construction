@@ -48,18 +48,30 @@ if(map){const ctyEls=QA('.cty',map),cbtn=QA('.counties button');
 
 /* ---- estimate form (Netlify Forms) ---- */
 const FORM_EMAIL='';
-const f=$('f'),ok=$('ok');
-if(f){const page=f.querySelector('[name=_subject]');if(page)page.value+=' ('+(document.title.split('|')[0].trim())+')';
- f.addEventListener('submit',async e=>{e.preventDefault();const n=$('n'),p=$('p');ok.style.display='block';
- const bad=(m,c)=>{ok.style.background='#fbe6e2';ok.style.color='#7a1d10';ok.textContent=m;c&&c.focus()};
- if(!n.value.trim()||p.value.replace(/\D/g,'').length<10){bad('Please add your name and a 10-digit phone number.',n.value.trim()?p:n);return}
- if(!FORM_EMAIL||FORM_EMAIL.includes('%%')){bad('Online requests are not connected yet. Please call (501) 555-0100 for your estimate.');return}
- const btn=Q('button',f);btn.disabled=true;btn.textContent='Sending…';
- try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-  const d=await r.json().catch(()=>({}));if(!r.ok||d.success==='false'||d.success===false)throw 0;
-  ok.style.background='';ok.style.color='';ok.textContent=`Thanks, ${n.value.trim()}. We got your request and will call you soon.`;f.reset()}
- catch(_){bad('Something went wrong sending the form. Please call (501) 555-0100.')}
- btn.disabled=false;btn.textContent='Send request'})}
+QA('form[data-form]').forEach(f=>{const st=Q('[role=status]',f),sub=Q('[name=_subject]',f);
+ if(sub)sub.value+=' ('+document.title.split('|')[0].trim()+')';
+ const btn=Q('button[type=submit],button:not([type])',f),label=btn.textContent;
+ f.addEventListener('submit',async e=>{e.preventDefault();const n=f.elements.name,p=f.elements.phone;st.style.display='block';st.className='fs';
+  const bad=(m,c)=>{st.classList.add('err');st.textContent=m;c&&c.focus()};
+  if(!n.value.trim()||p.value.replace(/\D/g,'').length<10){bad('Please add your name and a 10-digit phone number.',n.value.trim()?p:n);return}
+  if(!FORM_EMAIL||FORM_EMAIL.includes('%%')){bad('Online requests are not connected yet. Please call (501) 555-0100 for your free estimate.');return}
+  btn.disabled=true;btn.textContent='Sending…';
+  try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+   const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false||d.success==='false')throw 0;
+   st.classList.add('good');st.textContent=`Thanks, ${n.value.trim()}. We got your request and will call you soon.`;f.reset()}
+  catch(_){bad('Something went wrong sending the form. Please call (501) 555-0100.')}
+  btn.disabled=false;btn.textContent=label})});
+
+/* ---- home hero slideshow ---- */
+const hbg=Q('.hbg');
+if(hbg){const sl=QA('i',hbg),dots=QA('.hdots button'),cap=Q('.hcap');let k=0,tm;
+ const go=i=>{sl[k].classList.remove('on');dots[k]?.classList.remove('on');k=(i+sl.length)%sl.length;const s=sl[k];
+  if(s.dataset.bg){s.style.backgroundImage=`url(${s.dataset.bg})`;delete s.dataset.bg}
+  void s.offsetWidth;s.classList.add('on');dots[k]?.classList.add('on');if(cap)cap.textContent=dots[k]?.dataset.c||''};
+ const loop=()=>{clearInterval(tm);if(!rm)tm=setInterval(()=>{if(!document.hidden)go(k+1)},6500)};
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);loop()}));
+ addEventListener('load',()=>sl.forEach(s=>{if(s.dataset.bg){const im=new Image();im.src=s.dataset.bg}}));
+ loop()}
 
 /* ---- sticky header + mobile call bar ---- */
 const hd=Q('header'),mb=Q('.mbar'),hc=Q('.hero .ctas');
